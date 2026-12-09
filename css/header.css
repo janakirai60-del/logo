@@ -59,25 +59,24 @@
 
 .navbar-brand .brand-mark {
   position: relative;
-  width: 96px;
-  height: 96px;
-  border-radius: var(--radius-xl);
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-lg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: #ffffff;
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.6), var(--shadow-lg);
+  box-shadow: var(--shadow-md);
   overflow: hidden;
-  border: 3px solid rgba(255, 255, 255, 0.6);
-  padding: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  padding: 2px;
 }
 
 .navbar-brand .brand-mark img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+  object-fit: contain;
+  border-radius: var(--radius-md);
 }
 
 .navbar-brand .brand-text {
