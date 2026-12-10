@@ -8,6 +8,7 @@ const xss = require('xss-clean');
 const rateLimit = require('express-rate-limit');
 const cors = require('cors');
 const morgan = require('morgan');
+const mongoose = require('mongoose');
 const connectDB = require('./config/db');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -83,6 +84,20 @@ app.use(
   })
 );
 
+// Fail fast with a clear 503 when MongoDB is not connected,
+// instead of hanging ~10s and returning an empty 500.
+app.use('/api', (req, res, next) => {
+  if (req.path === '/health') return next();
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({
+      success: false,
+      message:
+        'Database is unavailable. Start MongoDB (or run `npm run dev:local` for an in-memory MongoDB) and try again.',
+    });
+  }
+  next();
+});
+
 // Mount routers
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
@@ -93,9 +108,11 @@ app.use('/api/contacts', contactRoutes);
 
 // Health check route
 app.get('/api/health', (req, res) => {
+  const dbStates = ['disconnected', 'connected', 'connecting', 'disconnecting'];
   res.status(200).json({
     success: true,
     message: 'API is running',
+    database: dbStates[mongoose.connection.readyState] || 'unknown',
     timestamp: new Date().toISOString(),
   });
 });

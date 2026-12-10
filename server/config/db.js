@@ -1,5 +1,8 @@
 const mongoose = require('mongoose');
 
+// Fail fast instead of buffering queries for 10s when MongoDB is unreachable
+mongoose.set('bufferCommands', false);
+
 const connectDB = async () => {
   try {
     const uri = process.env.MONGODB_URI;
@@ -8,8 +11,7 @@ const connectDB = async () => {
       return null;
     }
     const conn = await mongoose.connect(uri, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
+      serverSelectionTimeoutMS: 3000,
     });
 
     console.log(`MongoDB Connected: ${conn.connection.host}`);
